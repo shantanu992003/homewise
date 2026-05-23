@@ -1,0 +1,157 @@
+/* Navbar container */
+.navbar {
+  background-color: var(--background-color, #fff) !important;
+  color: var(--font-color-primary, #333) !important;
+  border-bottom: 1px solid var(--border-color, #c1b4ad);
+  /* Typography and layout */
+  font-family: 'Inter', sans-serif;
+  position: fixed;
+}
+
+/* Toolbar inside the navbar */
+.toolbar {
+  min-height: 70px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Logo image styles */
+.logo {
+  margin-right: 12px;
+  height: 32px;
+  width: auto;
+}
+
+/* Website title text */
+.title {
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  font-size: 1.25rem;
+}
+
+/* Remove underline on hover */
+.title:hover {
+  text-decoration: none;
+}
+
+/* Buttons for login/logout */
+.logout,
+.login {
+  color: var(--font-color-primary, #333) !important;
+  background: transparent;
+  border: 1.5px solid var(--font-color-primary, #333) !important;
+  font-family: 'Inter', sans-serif;
+  text-transform: none !important;
+  padding: 8px 24px;
+  min-width: unset;
+  border-radius: 20px !important;
+}
+
+/* Icon buttons (bookmark, profile) */
+.icon {
+  color: var(--font-color-primary, #333) !important;
+  border: 1.5px solid var(--font-color-primary, #333) !important;
+  transform: scale(0.9);
+  border-radius: 20px !important;
+}
+
+/* Reduce spacing between icons */
+.icon:not(:last-child) {
+  margin-right: -5px;
+}
+
+/* Text handling for responsive login button */
+.loginTextShort {
+  display: none;
+}
+
+.loginTextFull {
+  display: inline; /* Full text shown by default */
+}
+
+/* Tablet breakpoint: Adjust padding and text display */
+@media (max-width: 768px) {
+  .toolbar {
+    padding: 0 24px;
+  }
+
+  /* Show short login text instead of full */
+  .loginTextFull {
+    display: none;
+  }
+
+  .loginTextShort {
+    display: inline;
+  }
+
+  /* Smaller button size */
+  .logout,
+  .login {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Small tablet / large mobile breakpoint */
+@media (max-width: 600px) {
+  .toolbar {
+    padding: 0 12px;
+    min-height: 60px;
+    gap: 8px;
+  }
+  /* Smaller logo */
+  .logo {
+    height: 24px;
+    margin-right: 6px;
+  }
+
+  /* Reduce title size and prevent wrapping */
+  .title {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* Smaller buttons */
+  .logout,
+  .login {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    min-width: auto;
+  }
+
+  /* Smaller icon buttons */
+  .icon {
+    padding: 4px;
+    transform: scale(0.8);
+  }
+
+  /* Adjust spacing between icons */
+  .icon:not(:last-child) {
+    margin-right: -8px;
+  }
+}
+
+/* Very small mobile breakpoint */
+@media (max-width: 480px) {
+  .toolbar {
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  /* Reduce title size further */
+  .title {
+    font-size: 0.8rem;
+  }
+
+  /* Compact button size */
+  .logout,
+  .login {
+    padding: 4px 6px;
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,94 @@
+/* Main container for the Bookmarked Properties page */
+.bookmarkedPage {
+  margin-top: 5px;
+  padding: 20px;
+  background-color: var(--background-color);
+}
+
+/* Top bar: back button on the left, compare button on the right */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-top: 8px;
+  margin-bottom: 16px;
+}
+
+/* Back button styles (outlined but filled brand color) */
+.backBtn {
+  background-color: #4848cc !important;
+  color: #ffffff !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  margin-bottom: 8px !important;
+}
+.backBtn:hover {
+  background-color: #333333 !important;
+}
+
+/* Compare CTA */
+.compareBtn {
+  font-weight: 600 !important;
+  background-color: var(--highlight-color) !important;
+  color: var(--font-color-tertiary) !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+.compareBtn:hover {
+  background-color: #333333 !important;
+  color: #ffffff !important;
+}
+
+/* Styling for the page's main title */
+.pageTitle {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: var(--font-color-primary);
+}
+
+/* Centered utility (loading / empty states) */
+.centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  text-align: center;
+}
+
+/* Loading text styling (optional) */
+.loadingText {
+  color: var(--font-color-primary);
+}
+
+/* Empty state text styles */
+.emptyTitle {
+  color: var(--mui-palette-text-secondary, var(--font-color-secondary));
+}
+.emptyText {
+  color: var(--mui-palette-text-secondary, var(--font-color-secondary));
+}
+
+/* Grid for cards */
+.cardsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .pageTitle {
+    font-size: 1.6rem;
+    margin-bottom: 28px;
+  }
+  .topBar {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+}

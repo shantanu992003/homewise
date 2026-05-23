@@ -1,0 +1,105 @@
+/* Page container padding */
+.container {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+/* Price + header wrapper */
+.priceHeader {
+  width: 100%;
+  background-color: var(--mui-palette-background-paper, var(--background-color));
+  margin-top: 16px;
+  padding: 0;
+  border-radius: 16px; /* MUI spacing(2) */
+}
+
+/* Price typography */
+.priceText {
+  font-weight: 700 !important;
+  color: var(--font-color-primary) !important;
+  margin-bottom: 8px !important;
+}
+
+/* Main two-column layout */
+.mainLayout {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.leftCol,
+.rightCol {
+  flex-basis: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Actions row under the map */
+.actionsRow {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-left: 8px;
+}
+
+/* Reusable primary brand button */
+.primaryBtn {
+  border-radius: 8px !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+  background-color: #4848cc !important;
+  color: #ffffff !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+.primaryBtn:hover {
+  background-color: #333333 !important;
+}
+
+/* Bottom section (facilities + transport + insights) */
+.bottomSection {
+  margin-top: 16px;
+}
+
+.infoRow {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.infoCol {
+  flex: 1;
+  margin-left: 0;
+}
+
+/* Investment insights wrapper */
+.insightsWrap {
+  margin-top: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .mainLayout {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .leftCol,
+  .rightCol {
+    flex-basis: 100%;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .actionsRow {
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

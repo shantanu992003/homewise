@@ -1,0 +1,11 @@
+pandas
+lightgbm
+scikit-learn
+onnxmltools
+shap 
+optuna
+fastapi
+uvicorn
+numpy
+matplotlib
+graphviz

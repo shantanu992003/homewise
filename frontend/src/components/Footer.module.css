@@ -1,0 +1,81 @@
+/* Footer container */
+.footer {
+  background-color: var(--footer-color);
+  color: var(--font-color-tertiary);
+  width: 100vw;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  font-family: 'Inter', sans-serif;
+  margin-top: 32px;
+}
+
+/* Responsive styles for mobile */
+@media (max-width: 768px) {
+  .footer {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    margin-top: 24px;
+  }
+
+  /* Stack layout vertically on mobile */
+  .top {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  /* Wrap links and center them on smaller screens */
+  .links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* Smaller button size for mobile */
+  .button {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Top row container: links on the left, copyright on the right */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+/* Navigation links container */
+.links {
+  display: flex;
+  gap: 16px;
+}
+
+/* Footer navigation button styles */
+.button {
+  border: 1px solid var(--font-color-tertiary) !important;
+  color: var(--font-color-tertiary) !important;
+  padding: 8px 16px;
+  border-radius: 20px !important;
+  text-transform: none !important;
+}
+
+/* Hover effect for footer buttons */
+.button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Copyright text style */
+.copyright {
+  font-size: 1rem;
+}
+
+/* Disclaimer text style */
+.disclaimer {
+  font-size: 0.85rem;
+  text-align: left;
+  line-height: 1.5;
+  opacity: 0.8;
+}

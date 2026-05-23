@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Login Page Layout & Container Styles
+   --------------------------------------------------------------------------
+   - Centers the login card in viewport
+   - Adjusts height to fit between header & footer
+   - Adds consistent background and spacing
+   ========================================================================== */
+.loginPageContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* adjust min-height to account for actual header and footer heights */
+  min-height: calc(100vh - 70px - 150px);
+  background-color: var(--background-color);
+  margin-top: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Login Card
+   - Fixed width on desktop
+   - Responsive background and subtle shadow
+   ========================================================================== */
+.loginCard {
+  width: 500px;
+  background-color: var(--background-color);
+  border-radius: 8px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+/* Inner content padding */
+.cardContent {
+  padding: 32px !important;
+}
+
+/* ==========================================================================
+   Tabs (Log In / Sign Up)
+   - Horizontal layout
+   - Bottom border for separation
+   ========================================================================== */
+.tabsContainer {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tabButton {
+  background-color: transparent;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem; /* slightly larger font for tabs */
+  font-weight: 500;
+  padding: 12px 20px;
+  cursor: pointer;
+  color: var(--font-color-secondary); /* inactive tab color */
+  transition: color 0.2s ease-in-out;
+  white-space: nowrap;
+}
+
+/* Active tab styling */
+.tabButton.active {
+  color: var(--highlight-color);
+  border-bottom: 2px solid var(--highlight-color);
+  font-weight: 600;
+}
+
+.tabButton:focus {
+  outline: none;
+}
+
+.tabLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==========================================================================
+   Form Labels
+   - Slightly smaller font
+   - Lowercase styling for a clean look
+   ========================================================================== */
+.formLabel {
+  font-size: 0.9rem;
+  color: var(--font-color-secondary);
+  margin-bottom: 4px;
+  display: block;
+  text-align: left;
+  text-transform: lowercase;
+  margin-top: 16px;
+}
+
+/* First label after tabs should not have top margin */
+.formLabel:first-of-type {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   TextField Styles
+   - Custom background & border colors
+   - Rounded corners
+   ========================================================================== */
+.textField {
+  margin-bottom: 16px !important;
+}
+
+.textField .MuiOutlinedInput-root {
+  background-color: var(--info-color);
+  border-radius: 4px;
+}
+
+.textField .MuiOutlinedInput-notchedOutline {
+  border-color: var(--border-color) !important;
+  border-width: 1px !important;
+}
+
+.textField .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--highlight-color) !important;
+  border-width: 1px !important;
+}
+
+.textField .MuiInputBase-input {
+  color: var(--font-color-primary);
+  padding: 12px 14px;
+}
+
+.textField .MuiInputAdornment-root .MuiIconButton-root {
+  color: var(--icon-color);
+}
+
+/* ==========================================================================
+   Login Button
+   - Highlight color background
+   - Bold font
+   ========================================================================== */
+.login {
+  background-color: var(--highlight-color) !important;
+  color: var(--font-color-tertiary) !important;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  padding: 12px 0 !important;
+  border-radius: 8px !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  margin-top: 24px !important;
+}
+
+/* Error alert spacing */
+.alert {
+  margin-bottom: 16px !important;
+}
+
+/* ==========================================================================
+   Responsive Adjustments (≤600px)
+   - Shrink card width
+   - Adjust paddings & font sizes
+   ========================================================================== */
+@media (max-width: 600px) {
+  .loginCard {
+    width: 95%;
+    padding: 0;
+  }
+  .cardContent {
+    padding: 24px !important;
+  }
+  .loginPageContainer {
+    padding: 10px;
+  }
+  .tabsContainer {
+    margin-bottom: 16px;
+  }
+  .tabButton {
+    font-size: 1rem;
+    padding: 10px 16px;
+  }
+  .formLabel {
+    font-size: 0.85rem;
+  }
+  .textField .MuiInputBase-input {
+    padding: 10px 12px;
+  }
+  .loginButton {
+    padding: 10px 0 !important;
+    font-size: 0.9rem !important;
+  }
+}

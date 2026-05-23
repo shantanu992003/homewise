@@ -1,0 +1,62 @@
+/* Container for the carousel */
+.root {
+  width: 100%;
+}
+
+/* Main (large) image */
+.mainImage {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Thumbnails row */
+.thumbs {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding-bottom: 4px; /* a little space so shadow/outline isn't clipped */
+}
+
+/* Individual thumbnail */
+.thumb {
+  width: 100px;
+  height: 70px;
+  border-radius: 6px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  transition:
+    opacity 0.2s ease,
+    border 0.2s ease,
+    transform 0.12s ease;
+}
+
+.thumb:hover {
+  opacity: 0.8;
+}
+
+.thumb:active {
+  transform: scale(0.98);
+}
+
+/* Selected state for the active thumbnail */
+.selected {
+  border: 2px solid var(--highlight-color);
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .mainImage {
+    height: 300px;
+    border-radius: 8px;
+  }
+
+  .thumb {
+    width: 80px;
+    height: 56px;
+  }
+}

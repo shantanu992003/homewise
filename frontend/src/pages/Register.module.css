@@ -1,0 +1,269 @@
+/* Container for the whole register page */
+.registerPageContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px - 150px);
+  background-color: var(--background-color) !important;
+  margin-top: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Card wrapper for the registration form */
+.registerCard {
+  width: 500px;
+  background-color: var(--background-color) !important;
+  border-radius: 8px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+/* Card content padding */
+.cardContent {
+  padding: 32px !important;
+}
+
+/* Tabs container (Log In / Sign Up buttons) */
+.tabsContainer {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Tab button styles */
+.tabButton {
+  background-color: transparent;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 12px 20px;
+  cursor: pointer;
+  color: var(--font-color-secondary) !important;
+  transition: color 0.2s ease-in-out;
+  white-space: nowrap; /* Prevent wrapping */
+}
+
+/* Active tab styles */
+.tabButton.active {
+  color: var(--highlight-color);
+  border-bottom: 2px solid var(--highlight-color);
+  font-weight: 600;
+}
+
+.tabButton:focus {
+  outline: none;
+}
+
+/* Remove link underline and inherit color */
+.tabLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Label styling for form fields */
+.formLabel {
+  font-size: 0.9rem;
+  color: var(--font-color-secondary) !important;
+  margin-bottom: 4px;
+  display: block;
+  text-align: left;
+  text-transform: lowercase;
+  margin-top: 16px;
+}
+
+/* First label has no top margin */
+.formLabel:first-of-type {
+  margin-top: 0;
+}
+
+/* Common spacing for all text fields */
+.textField {
+  margin-bottom: 16px !important;
+}
+
+/* Outlined input background and border radius */
+.textField .MuiOutlinedInput-root {
+  background-color: var(--info-color) !important;
+  border-radius: 4px;
+}
+
+/* Default border color */
+.textField .MuiOutlinedInput-notchedOutline {
+  border-color: var(--border-color) !important;
+  border-width: 1px !important;
+}
+
+/* Focused border color */
+.textField .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--highlight-color) !important;
+  border-width: 1px !important;
+}
+
+/* Input text color and padding */
+.textField .MuiInputBase-input {
+  color: var(--font-color-primary);
+  padding: 12px 14px;
+}
+
+/* End-adornment icon button color */
+.textField .MuiInputAdornment-root .MuiIconButton-root {
+  color: var(--icon-color);
+}
+
+/* Password visibility icon color */
+.visibilityIcon {
+  color: var(--icon-color);
+}
+
+/* Main submit button */
+.login {
+  background-color: var(--highlight-color) !important;
+  color: var(--font-color-tertiary) !important;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  padding: 12px 0 !important;
+  border-radius: 8px !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  margin-top: 24px !important;
+}
+
+/* Hover state for submit button */
+.login:hover:not(:disabled) {
+  background-color: #3a3a99 !important;
+}
+
+/* Disabled state for submit button */
+.login:disabled {
+  background-color: #a0a0d0 !important;
+  cursor: not-allowed;
+}
+
+/* Error alert spacing */
+.alert {
+  margin-bottom: 16px !important;
+}
+
+/* Box wrapping the property preferences section */
+.preferencesBox {
+  border: 1px dashed var(--border-color) !important;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 24px;
+  background-color: var(--background-color) !important;
+}
+
+/* Preferences title */
+.preferencesTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--font-color-primary) !important;
+  margin-bottom: 8px;
+}
+
+/* Preferences subtitle text */
+.preferencesSubtitle {
+  font-size: 0.875rem;
+  color: var(--font-color-secondary) !important;
+  margin-bottom: 16px;
+}
+
+/* Each individual preference block */
+.preferenceItem {
+  margin-bottom: 16px;
+  padding: 12px;
+  background-color: var(--info-color) !important;
+  border-radius: 4px;
+}
+
+/* Label and switch layout */
+.formControlLabel {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Label text for preference switches */
+.formControlLabelText {
+  font-weight: 500;
+  color: var(--font-color-primary) !important;
+  font-size: 1rem;
+}
+
+/* Switch base color and transition */
+.preferenceSwitch .MuiSwitch-switchBase {
+  color: #ccc;
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Checked switch thumb color */
+.preferenceSwitch .MuiSwitch-switchBase.Mui-checked {
+  color: white;
+}
+
+/* Switch track default */
+.preferenceSwitch .MuiSwitch-track {
+  background-color: #ccc;
+  border-radius: 10px;
+  opacity: 1 !important;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Switch track when checked */
+.preferenceSwitch .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: var(--highlight-color) !important;
+}
+
+/* Numeric input spacing in preference items */
+.preferenceInputField {
+  margin-top: 8px !important;
+}
+
+/* Outlined input for preference numeric field */
+.preferenceInputField .MuiOutlinedInput-root {
+  background-color: var(--background-color) !important;
+  border-radius: 4px;
+}
+
+/* Border color default */
+.preferenceInputField .MuiOutlinedInput-notchedOutline {
+  border-color: var(--border-color) !important;
+  border-width: 1px !important;
+}
+
+/* Focused border color */
+.preferenceInputField .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--highlight-color) !important;
+  border-width: 1px !important;
+}
+
+/* Text color and padding */
+.preferenceInputField .MuiInputBase-input {
+  color: var(--font-color-primary) !important;
+  padding: 8px 12px;
+}
+
+/* Disabled state for numeric field */
+.preferenceInputField .Mui-disabled .MuiOutlinedInput-notchedOutline {
+  border-color: #e0e0e0 !important;
+}
+
+/* Disabled text styling */
+.preferenceInputField .Mui-disabled .MuiInputBase-input {
+  background-color: #e0e0e0;
+  -webkit-text-fill-color: var(--font-color-secondary) !important;
+  cursor: not-allowed;
+}
+
+/* Unit text styling (e.g., %, km) */
+.preferenceUnit {
+  color: var(--font-color-secondary) !important;
+}

@@ -1,0 +1,13 @@
+userCFScore
+itemCFScore
+popularityScore
+capitalGrowthPotential
+capitalGrowthEnabled
+rentalYield
+rentalYieldEnabled
+schoolProximity
+schoolProximityEnabled
+transportProximity
+transportProximityEnabled
+suburbMatch
+typeMatch

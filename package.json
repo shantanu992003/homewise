@@ -1,0 +1,77 @@
+{
+  "name": "homewise-repo",
+  "version": "1.0.0",
+  "description": "HomeWise App",
+  "scripts": {
+    "test": "npm run test:frontend && npm run test:backend",
+    "test:all": "npm run test:backend-full && npm run test:frontend-only",
+    "test:backend-full": "docker-compose up postgres -d && docker-compose exec backend npm run test:setup && docker-compose exec backend npm run test:coverage",
+    "test:backend-only": "docker-compose up postgres -d && docker-compose exec backend npm run test:setup && docker-compose exec backend npm run test:coverage",
+    "test:frontend-only": "docker-compose exec frontend npm test -- --coverage --watchAll=false",
+    "test:setup-db": "docker-compose up postgres -d && docker-compose exec backend npm run test:setup",
+    "test:frontend": "docker-compose exec frontend npm test",
+    "test:backend": "docker-compose exec backend npm test",
+    "seed": "docker-compose exec backend npm run db:seed",
+    "db:reset": "docker-compose exec backend npm run db:reset",
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "eject": "react-scripts eject"
+  },
+  "keywords": [],
+  "author": "COMP3900-W11A-BANANA 25T2 Team",
+  "license": "ISC",
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@faker-js/faker": "^9.9.0",
+    "@mui/icons-material": "^7.1.2",
+    "@mui/material": "^7.1.2",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@vis.gl/react-google-maps": "^1.5.4",
+    "axios": "^1.10.0",
+    "chalk": "^5.4.1",
+    "csv-parse": "^6.1.0",
+    "faker": "^6.6.6",
+    "node-fetch": "^3.3.2",
+    "onnxruntime-node": "^1.22.0-rev",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^7.6.2",
+    "react-scripts": "5.0.1",
+    "recharts": "^3.1.0",
+    "web-vitals": "^2.1.4"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.1",
+    "eslint-plugin-eslint-comments": "^3.2.0",
+    "eslint-plugin-jsdoc": "^52.0.2",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.3.0",
+    "prettier": "^3.6.2",
+    "prisma": "^6.10.1",
+    "@prisma/client": "^6.10.1"
+  }
+}

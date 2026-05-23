@@ -1,0 +1,56 @@
+/* Card container */
+.card {
+  background-color: var(--mui-palette-background-paper, var(--background-color));
+  padding-top: 16px;
+  padding-right: 16px;
+  padding-bottom: 16px;
+  padding-left: 0; /* matches original pl: 0 */
+  border-radius: 16px; /* MUI spacing(2) ≈ 16px */
+}
+
+/* Section title */
+.title {
+  margin: 0 0 8px 0;
+  color: var(--font-color-primary);
+}
+
+/* Facts row container */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Individual fact item */
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Icon wrapper */
+.icon {
+  font-size: 1.4rem;
+  color: var(--mui-palette-text-secondary, var(--font-color-secondary));
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* Label text */
+.label {
+  color: var(--font-color-primary);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 12px;
+    padding-right: 12px;
+    padding-bottom: 12px;
+  }
+
+  .facts {
+    gap: 12px;
+  }
+}

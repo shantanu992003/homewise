@@ -1,0 +1,84 @@
+services:
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - homewise-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    restart: always
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - NODE_ENV=${NODE_ENV}
+    ports:
+      - '5003:5000'
+    depends_on:
+      - postgres
+      - explainer
+    volumes:
+      - ./backend:/app/backend
+      - /app/backend/node_modules
+    networks:
+      - homewise-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile.dev
+    restart: always
+    ports:
+      - '3000:3000'
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+    networks:
+      - homewise-network
+    environment:
+      - CI=true
+
+  frontend-prod:
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    restart: always
+    ports:
+      - '3001:80'
+    depends_on:
+      - backend
+    networks:
+      - homewise-network
+    profiles:
+      - production
+
+  explainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.explain
+    volumes:
+      - ./backend/ml/artifacts:/app/artifacts
+      - ./backend/src/models:/app/models
+    ports:
+      - '8001:8001'
+    networks:
+      - homewise-network
+
+volumes:
+  postgres_data:
+
+networks:
+  homewise-network:
+    driver: bridge

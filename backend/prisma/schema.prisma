@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String            @id @default(cuid())
+  email           String            @unique
+  password        String
+  name            String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  savedProperties SavedProperty[]
+  interactions    UserInteraction[]
+  preferences     UserPreferences?
+
+  @@map("users")
+}
+
+model UserPreferences {
+  id                            String   @id @default(cuid())
+  userId                        String   @unique
+  minPrice                      Int?
+  maxPrice                      Int?
+  preferredSuburbs              String[]
+  propertyTypes                 String[]
+  minBedrooms                   Int?
+  maxBedrooms                   Int?
+  createdAt                     DateTime @default(now())
+  updatedAt                     DateTime @updatedAt
+  rentalYieldEnabled            Boolean  @default(false)
+  rentalYieldMin                Float?
+  schoolProximityEnabled        Boolean  @default(false)
+  schoolProximityMax            Float?
+  transportProximityEnabled     Boolean  @default(false)
+  transportProximityMax         Float?
+  capitalGrowthPotentialEnabled Boolean  @default(false)
+  capitalGrowthPotentialMin     Float?
+  user                          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+model Property {
+  id                     String            @id @default(cuid())
+  address                String
+  suburb                 String
+  postcode               String
+  price                  Int
+  propertyType           String
+  bedrooms               Int
+  bathrooms              Int
+  description            String?
+  features               String[]
+  images                 String[]
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+  capitalGrowthPotential Float?
+  rentalYield            Float?
+  schoolProximity        Float?
+  transportProximity     Float?
+  latitude               Float?
+  longitude              Float?
+  carSpaces              Int?
+  landSize               Float?
+  savedBy                SavedProperty[]
+  interactions           UserInteraction[]
+
+  @@map("properties")
+}
+
+model UserInteraction {
+  id              String          @id @default(cuid())
+  userId          String
+  propertyId      String?
+  interactionType InteractionType
+  timestamp       DateTime        @default(now())
+  metadata        Json?
+  property        Property?       @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_interactions")
+}
+
+model SavedProperty {
+  id         String   @id @default(cuid())
+  userId     String
+  propertyId String
+  notes      String?
+  savedAt    DateTime @default(now())
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@map("saved_properties")
+}
+
+model Suburb {
+  id               String   @id @default(cuid())
+  name             String   @unique
+  postcode         String
+  state            String
+  description      String?
+  medianHousePrice Int?
+  medianUnitPrice  Int?
+  population       Int?
+  schoolRating     Float?
+  transportScore   Float?
+  amenityScore     Float?
+  crimeRate        Float?
+  unemploymentRate Float?
+  latitude         Float
+  longitude        Float
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("suburbs")
+}
+
+enum InteractionType {
+  VIEW
+  SAVE
+  UNSAVE
+  COMPARE
+  FILTER
+  SEARCH
+}

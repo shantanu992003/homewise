@@ -1,0 +1,26 @@
+# Dockerfile.explain
+FROM python:3.10-slim
+
+WORKDIR /app
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better Docker layer caching
+COPY backend/ml/pipeline/requirements.txt               ./requirements.txt
+
+# Install all ML pipeline dependencies
+RUN pip install -r requirements.txt
+
+# Copy only what we need
+COPY backend/ml/microservice/explain.py                 ./explain.py
+COPY backend/ml/microservice/ml_feature_mapping.py      ./ml_feature_mapping.py
+COPY backend/ml/artifacts/feature_names.txt             ./feature_names.txt
+COPY backend/ml/artifacts/training_features.npy             ./training_features.npy
+COPY backend/src/models/lgbm_rec_model.txt              ./lgbm_rec_model.txt
+COPY backend/ml/artifacts/training_data.csv               ./training_data.csv
+
+EXPOSE 8001
+
+CMD ["uvicorn", "explain:app", "--host", "0.0.0.0", "--port", "8001"]

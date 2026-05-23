@@ -1,0 +1,43 @@
+/* Card wrapper */
+.card {
+  background-color: var(--mui-palette-background-paper, var(--background-color));
+  padding: 16px;
+  border-radius: 16px; /* matches MUI spacing(2) look */
+}
+
+/* Title */
+.title {
+  margin-bottom: 8px !important;
+  color: var(--font-color-primary);
+}
+
+/* Table container (outlined by Paper) */
+.tableContainer {
+  border-radius: 8px;
+}
+
+/* Header cells */
+.th {
+  font-weight: 600 !important;
+  color: var(--font-color-primary);
+}
+
+/* Body cells */
+.td {
+  color: var(--font-color-primary);
+}
+
+/* Empty state row */
+.empty {
+  text-align: center;
+  color: var(--font-color-secondary);
+  padding: 16px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 12px;
+    padding: 12px;
+  }
+}

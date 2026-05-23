@@ -1,0 +1,172 @@
+/* ============================================================================
+   Profile Page Styles
+   ---------------------------------------------------------------------------
+   PURPOSE:
+   - Define the visual appearance of the user profile page.
+   - Style MUI components (TextFields, Buttons, Switches, Alerts) with a
+     consistent color palette based on indigo and neutral tones.
+   - Ensure responsive design for desktop and mobile devices.
+   ============================================================================ */
+
+/* ------------------------
+   Layout & Container Styles
+   ------------------------ */
+.profile-container {
+  background-color: #ffffff !important;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ------------------------
+   Profile Card Styling
+   ------------------------ */
+.profile-card {
+  background-color: #ffffff !important;
+  border: 2px solid #a5b4fc !important;
+  border-radius: 12px !important;
+  padding: 24px;
+  box-shadow:
+    0 4px 6px -1px rgba(67, 56, 202, 0.1),
+    0 2px 4px -1px rgba(67, 56, 202, 0.06) !important;
+}
+
+/* ------------------------
+   Typography & Text Colors
+   ------------------------ */
+.profile-container .MuiTypography-root {
+  color: rgba(0, 0, 0, 0.87) !important;
+}
+
+.profile-container .MuiInputLabel-root,
+.profile-container .MuiFormControlLabel-label,
+.profile-container .MuiOutlinedInput-input {
+  color: rgba(0, 0, 0, 0.87) !important;
+}
+
+.profile-container .MuiInputLabel-root.Mui-focused {
+  color: rgba(0, 0, 0, 0.87) !important;
+}
+
+.profile-container .MuiOutlinedInput-input::placeholder {
+  color: rgba(0, 0, 0, 0.6) !important;
+  opacity: 1;
+}
+
+/* ------------------------
+   Input Field Borders
+   ------------------------ */
+.profile-container .MuiOutlinedInput-root {
+  border-color: #a5b4fc !important;
+}
+
+.profile-container .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #4338ca !important;
+}
+
+.profile-container .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #4338ca !important;
+}
+
+.profile-container .MuiOutlinedInput-notchedOutline {
+  border-color: #a5b4fc !important;
+}
+
+/* ------------------------
+   Save Button Styling
+   ------------------------ */
+.profile-save-button {
+  background-color: #4338ca !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+}
+
+.profile-save-button:hover {
+  background-color: #3730a3 !important;
+}
+
+.profile-save-button:disabled {
+  background-color: #a5b4fc !important;
+  color: white !important;
+}
+
+/* ------------------------
+   Icon Buttons
+   ------------------------ */
+.profile-container .MuiIconButton-root {
+  color: #4338ca !important;
+}
+
+.profile-container .MuiIconButton-root:hover {
+  background-color: rgba(67, 56, 202, 0.04) !important;
+}
+
+/* ------------------------
+   Switch Styling
+   ------------------------ */
+.profile-container .MuiSwitch-root .MuiSwitch-track {
+  background-color: #a5b4fc !important;
+}
+
+.profile-container .MuiSwitch-root .Mui-checked .MuiSwitch-thumb {
+  background-color: #4338ca !important;
+}
+
+.profile-container .MuiSwitch-root .Mui-checked + .MuiSwitch-track {
+  background-color: #4338ca !important;
+}
+
+/* ------------------------
+   Preferences Box Styling
+   ------------------------ */
+.preferences-box {
+  border: 2px dashed #a5b4fc !important;
+  border-radius: 8px !important;
+  background-color: #fafafa !important;
+}
+
+.profile-container .MuiAlert-root {
+  border-left: 4px solid #4338ca !important;
+}
+
+/* ------------------------
+   Alert Styling
+   ------------------------ */
+.profile-container .MuiAlert-standardError {
+  border-left-color: #dc2626 !important;
+}
+
+.profile-container .MuiAlert-standardSuccess {
+  border-left-color: #16a34a !important;
+}
+
+/* ------------------------
+   Loading Indicator Styling
+   ------------------------ */
+.profile-container .MuiCircularProgress-root {
+  color: #4338ca !important;
+}
+
+/* ------------------------
+   Disabled Inputs
+   ------------------------ */
+.profile-container .MuiOutlinedInput-root.Mui-disabled .MuiOutlinedInput-notchedOutline {
+  border-color: #e5e7eb !important;
+}
+
+.profile-container .MuiOutlinedInput-root.Mui-disabled .MuiOutlinedInput-input {
+  color: #9ca3af !important;
+}
+
+/* ------------------------
+   Responsive Adjustments
+   ------------------------ */
+@media (max-width: 768px) {
+  .profile-card {
+    margin: 16px !important;
+    width: calc(100% - 32px) !important;
+  }
+}

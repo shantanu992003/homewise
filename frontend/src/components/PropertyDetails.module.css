@@ -1,0 +1,52 @@
+/* Outer layout: centers page and adds horizontal padding */
+.root {
+  display: flex;
+  justify-content: center;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Constrain the content width */
+.content {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Header area padding (for the back button) */
+.header {
+  padding: 16px;
+}
+
+/* Back button styling */
+.backBtn {
+  background-color: #4848cc !important;
+  color: #ffffff !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important; /* keep outlined variant clean */
+}
+
+.backBtn:hover {
+  background-color: #333333 !important;
+}
+
+/* Centered container used for loading/error/empty states */
+.centered {
+  padding: 32px;
+  text-align: center;
+}
+
+/* Spacing below the spinner */
+.progress {
+  margin-bottom: 16px;
+}
+
+/* Spacing below alert banners */
+.alert {
+  margin-bottom: 16px;
+}
+
+/* Outlined button with consistent casing */
+.outlinedBtn {
+  text-transform: none !important;
+}

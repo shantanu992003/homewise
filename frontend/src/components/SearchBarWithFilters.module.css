@@ -1,0 +1,224 @@
+/* =============================
+   Search Bar Container
+   ============================= */
+.searchBar {
+  margin: 0 auto;
+  padding: 8px;
+  max-width: 900px;
+}
+
+/* =============================
+   Search Input Row
+   ============================= */
+.searchInputContainer {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Icon button + icon */
+.searchIconBtn {
+  padding: 6px !important;
+}
+.searchIcon {
+  color: black;
+}
+
+/* Search input placeholder text style */
+.searchInput::placeholder {
+  color: var(--font-color-primary);
+  font-weight: normal;
+  font-size: 1rem;
+}
+
+/* Search text field styling */
+.searchInput {
+  flex: 1;
+  border: none;
+  font-size: 1rem;
+  font-weight: normal;
+  background-color: transparent;
+  padding: 8px;
+  outline: none;
+}
+
+/* =============================
+   Search Button
+   ============================= */
+.searchButton {
+  background-color: var(--highlight-color) !important;
+  color: var(--font-color-tertiary) !important;
+  font-size: 1rem !important;
+  font-weight: normal !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 8px 20px !important;
+  margin-left: 12px !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+.searchButton:hover {
+  background-color: #3d3dc2 !important;
+}
+
+/* =============================
+   Filters Row
+   ============================= */
+.filtersContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Shared Select control wrapper */
+.selectControl {
+  min-width: 120px;
+  border-radius: 8px;
+}
+
+/* MUI Select visual styles */
+.select {
+  border-radius: 8px !important;
+  background-color: var(--filter-color) !important;
+  color: var(--font-color-primary) !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  height: 40px !important;
+  text-align: center !important;
+}
+
+/* Inner select alignment + remove border using global overrides */
+.select :global(.MuiSelect-select) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+.select :global(.MuiOutlinedInput-notchedOutline) {
+  border: none !important;
+}
+.select:hover :global(.MuiOutlinedInput-notchedOutline) {
+  border: 1px solid #aaa !important;
+}
+
+/* Filter button (for dropdown sliders like price, land size) */
+.filterButton {
+  min-width: 120px !important;
+  border-radius: 8px !important;
+  height: 40px !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  font-size: 0.85rem !important;
+  background-color: var(--filter-color) !important;
+  color: var(--font-color-primary) !important;
+}
+.filterButton:hover {
+  background-color: #c7c1f4 !important;
+}
+
+/* Ensure dropdown buttons look consistent with selects */
+.filterButtonMenu {
+  padding: 6px 12px !important;
+}
+
+/* =============================
+   Menu Paper + inner content
+   ============================= */
+.menuPaper {
+  padding: 16px;
+  width: 380px;
+  max-width: 92vw;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12) !important;
+  border: 1px solid #e0e7ff !important;
+}
+
+.menuTitle {
+  margin-bottom: 8px !important;
+  text-align: center;
+  width: 100%;
+  display: block;
+}
+
+/* Slider row wrapper */
+.sliderRow {
+  display: flex;
+  justify-content: center;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Buttons at bottom of the menu */
+.menuActions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+/* Clear / Apply buttons */
+.clearBtn {
+  text-transform: none !important;
+  color: #4f46e5 !important;
+}
+.clearBtn:hover {
+  background-color: rgba(79, 70, 229, 0.08) !important;
+}
+.applyBtn {
+  text-transform: none !important;
+  background-color: #4f46e5 !important;
+  color: #fff !important;
+}
+.applyBtn:hover {
+  background-color: #3d3dc2 !important;
+}
+
+/* =============================
+   Reset Filters Button
+   ============================= */
+.resetFiltersButton {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--font-color-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  min-width: 120px;
+}
+.resetFiltersButton:hover {
+  background-color: var(--filter-color);
+}
+
+/* =============================
+   MUI Slider Overrides (scoped)
+   ============================= */
+.slider :global(.MuiSlider-root) {
+  color: #4f46e5;
+}
+.slider :global(.MuiSlider-rail) {
+  opacity: 0.3;
+}
+
+/* =============================
+   Loading / Error rows
+   ============================= */
+.centerRow {
+  text-align: center;
+  margin-top: 16px;
+}
+.errorRow {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+.errorAlert {
+  max-width: 600px;
+}

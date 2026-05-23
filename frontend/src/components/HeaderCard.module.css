@@ -1,0 +1,26 @@
+/* Container layout */
+.headerCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Property title text */
+.title {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  color: var(--font-color-primary);
+  font-size: 1.1rem !important;
+  line-height: 1.3 !important;
+}
+
+/* Bookmark button styling */
+.bookmarkButton {
+  color: var(--highlight-color) !important;
+  font-size: 1.2rem !important;
+}
+
+.bookmarkButton:hover {
+  color: var(--highlight-color) !important;
+  opacity: 0.8;
+}
